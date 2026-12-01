@@ -307,7 +307,7 @@ public sealed class FloatingPetController : IDisposable
         _clickRouter = new PetClickRouter(
             pray: _companion.Pray,
             prayerCount: () => _companion.State.EggPrayers?.Count ?? 0,
-            didPray: () => _callout.Content = HoverCallout.Make(CurrentHoverText()),
+            didPray: RefreshCalloutAfterPrayer,
             spawnEmoji: () => _prayerBurst.Spawn(Random.Shared.NextDouble()),
             refreshUsage: () => _ = _store.Refresh(),
             openPopover: _openPopover,
@@ -661,6 +661,25 @@ public sealed class FloatingPetController : IDisposable
         _heartExpiry.Start();
     }
 
+    /// <summary>
+    /// A prayer rebuilds the hover text and, while the pointer is on the pet, opens the callout again: WPF closes a
+    /// tooltip after its show duration (5 s) and only reopens it after the pointer leaves and re-enters, so later
+    /// prayers would update a callout nobody sees. macOS keeps its hover panel up while hovered.
+    /// </summary>
+    private void RefreshCalloutAfterPrayer()
+    {
+        _callout.Content = HoverCallout.Make(CurrentHoverText());
+        if (_window is not { } w) return;
+        if (!ReopensCalloutAfterPrayer(w.IsMouseOver, calloutAttached: w.ToolTip == _callout, _callout.IsOpen)) return;
+        _callout.PlacementTarget = w;
+        _callout.IsOpen = true;
+    }
+
+    /// <summary>Reopen only a callout the pet currently offers (no bubble or hearts took it away) and only under the
+    /// pointer, the way hovering would have shown it.</summary>
+    public static bool ReopensCalloutAfterPrayer(bool mouseOver, bool calloutAttached, bool calloutOpen) =>
+        mouseOver && calloutAttached && !calloutOpen;
+
     /// <summary>Shows the callout by itself for <see cref="EventPopDuration"/> when a new event arrived.</summary>
     private void PopEventIfNew()
     {
@@ -771,7 +790,12 @@ public sealed class FloatingPetController : IDisposable
             w.Left = originAtDown.X + dx;
             w.Top = originAtDown.Y + dy;
         };
-        w.MouseLeave += (_, _) => _petting.Reset();
+        w.MouseLeave += (_, _) =>
+        {
+            _petting.Reset();
+            // A callout reopened by a prayer is not WPF's hover tooltip, so close it here; an event pop keeps its 6 s.
+            if (_eventPopText == null) _callout.IsOpen = false;
+        };
         w.MouseLeftButtonUp += (_, _) =>
         {
             w.ReleaseMouseCapture();

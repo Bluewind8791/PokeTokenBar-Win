@@ -127,6 +127,9 @@ the pet square the controller shows). Deviations:
   headroom and blocks event pops; a plain click acknowledges agents before praying). See item 10.
 - The hover callout is the window's WPF tooltip, made chrome-less and centred 6 pt above the pet like the macOS
   callout panel; an event opens it programmatically for 6 s. As before, no tooltip while a limit bubble shows.
+  WPF closes a tooltip after 5 s and does not reopen it until the pointer leaves and re-enters, so a prayer reopens
+  the callout while the pointer is on the pet (`ReopensCalloutAfterPrayer`) and leaving the pet closes it (except
+  during an event pop). macOS keeps its hover panel up while hovered, so it needs neither.
 - Energy (defect-log "에너지"): in energy saver the heart has no pop-in, the egg does not wobble and particles stand
   still at mid-flight until they expire (macOS animates the particles even in Low Power Mode); with the display off
   the pet is hidden and `Hide` stops the heart / event one-shot timers and clears the particles. No timer repeats.

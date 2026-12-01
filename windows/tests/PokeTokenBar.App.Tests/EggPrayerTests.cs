@@ -80,6 +80,18 @@ public class EggPrayerTests
         Assert.Equal(plain + "\n기도 3회 · 일단 한번 빌어봄", prayed);
     }
 
+    /// <summary>WPF closes the tooltip after 5 s and keeps it closed while the pointer stays on the pet; a prayer in
+    /// that state must reopen it, or the user prays without seeing the count change.</summary>
+    [Fact]
+    public void PrayerReopensTheCalloutWPFClosedWhileHovered()
+    {
+        Assert.True(FloatingPetController.ReopensCalloutAfterPrayer(mouseOver: true, calloutAttached: true, calloutOpen: false));
+        Assert.False(FloatingPetController.ReopensCalloutAfterPrayer(mouseOver: true, calloutAttached: true, calloutOpen: true));
+        Assert.False(FloatingPetController.ReopensCalloutAfterPrayer(mouseOver: false, calloutAttached: true, calloutOpen: false));
+        // A limit bubble or hearts detached the callout: they keep priority.
+        Assert.False(FloatingPetController.ReopensCalloutAfterPrayer(mouseOver: true, calloutAttached: false, calloutOpen: false));
+    }
+
     // MARK: Prayer-triggered usage refresh
 
     [Fact]
