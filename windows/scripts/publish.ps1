@@ -1,6 +1,6 @@
 # Builds the Windows release asset: a self-contained single-file PokeTokenBar.exe zipped as
 # PokeTokenBar-Windows-x64.zip (the name UpdateChecker looks for: contains "windows", ends in .zip).
-# Usage: pwsh windows/scripts/publish.ps1 [-Version 2.5.7]
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File windows/scripts/publish.ps1 [-Version 2.5.7]
 param([string]$Version)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

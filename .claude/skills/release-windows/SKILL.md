@@ -18,6 +18,21 @@ Run commands from the repository root. `$S` below is the session scratchpad dire
 ## 1. Check the state
 
 ```bash
+git remote get-url fork     # must be .../Bluewind8791/PokeTokenBar-Win(.git)
+git remote get-url origin   # must be .../chattymin/PokeTokenBar(.git)
+```
+
+A fresh clone of the fork names the fork `origin` and has no upstream remote. Then stop, and show the user these
+commands to run once on that PC:
+
+```bash
+git remote rename origin fork
+git remote add origin https://github.com/chattymin/PokeTokenBar.git
+git fetch origin --tags
+git branch -u fork/main main
+```
+
+```bash
 git status --short --untracked-files=no   # must be empty; stop and report if not
 git fetch fork --tags
 git status -sb                            # main must not be behind fork/main
@@ -121,7 +136,7 @@ The app runs from `windows\artifacts\publish\PokeTokenBar.exe`. Replace it with 
 Do it in one command: the Claude Code agent hook can start the app between two tool calls.
 
 ```powershell
-$dst = 'D:\claude\PokeTokenBar\windows\artifacts\publish'
+$dst = (Resolve-Path 'windows\artifacts\publish').Path
 Get-Process PokeTokenBar -ErrorAction SilentlyContinue | Where-Object SessionId -eq (Get-Process -Id $PID).SessionId | Stop-Process -Force
 Start-Sleep -Milliseconds 700
 Copy-Item "$S\release\*" $dst -Force

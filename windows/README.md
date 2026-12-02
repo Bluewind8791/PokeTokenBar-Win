@@ -110,7 +110,7 @@ cd windows
 dotnet test tests/PokeTokenBar.Core.Tests        # Core: parsing, pricing, limits, companion, saves
 dotnet test tests/PokeTokenBar.App.Tests         # App: view logic (chart axes, …)
 dotnet run --project src/PokeTokenBar.App         # tray app
-pwsh scripts/publish.ps1 -Version 2.5.7           # release zip in windows/artifacts
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish.ps1 -Version 2.5.7   # release zip in windows/artifacts
 ```
 
 Needs the .NET 10 SDK.

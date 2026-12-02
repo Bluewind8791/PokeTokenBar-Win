@@ -16,6 +16,21 @@ Run commands from the repository root.
 ## 1. Find new upstream commits
 
 ```bash
+git remote get-url origin   # must be .../chattymin/PokeTokenBar(.git)
+git remote get-url fork     # must be .../Bluewind8791/PokeTokenBar-Win(.git)
+```
+
+A fresh clone of the fork names the fork `origin` and has no upstream remote. Then stop, and show the user these
+commands to run once on that PC:
+
+```bash
+git remote rename origin fork
+git remote add origin https://github.com/chattymin/PokeTokenBar.git
+git fetch origin --tags
+git branch -u fork/main main
+```
+
+```bash
 git status --short          # must be clean; stop and report if not
 git fetch origin
 git log --oneline --reverse main..origin/main
@@ -95,7 +110,7 @@ All tests must pass, the parity tests included (`LocalizationParityTests`, `Save
 the pricing table test). Then rebuild the exe:
 
 ```powershell
-pwsh windows/scripts/publish.ps1 -Version <upstream version tag>
+powershell -NoProfile -ExecutionPolicy Bypass -File windows/scripts/publish.ps1 -Version <upstream version tag>
 ```
 
 The exe lands in `windows/artifacts/publish`. When a change is visible, render the screen with the

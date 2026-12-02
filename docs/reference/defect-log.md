@@ -701,6 +701,16 @@ read_when:
   확인하는 단계가 없었다. `swift build --arch arm64 --arch x86_64` 는 xcbuild(Xcode)가 필요해 CLT 환경에서
   실패하므로, 아키텍처별 빌드 + `lipo -create` 로 합친다. 회귀 가드: `build-app.sh` 의 `lipo -verify_arch`
   와 release.sh 4/8 의 `lipo -verify_arch arm64 x86_64` 하드 게이트(릴리스는 `PTB_NATIVE_ARCH_ONLY` 금지).
+- **커밋되는 에이전트 skill 은 작성한 PC 의 환경을 가정하지 않는다 (Windows 포크).** `release-windows`
+  skill 이 앱 교체 경로를 `D:\claude\PokeTokenBar\...` 절대경로로 적어, 저장소를 다른 폴더에 둔 PC 에서는
+  존재하지 않는 경로로 복사했다(이 PC 조차 실제 위치는 `D:\other_proj\...`). 같은 부류: 두 skill 이
+  리모트 이름(`origin`=upstream, `fork`=포크)을 가정하지만 포크를 새로 clone 하면 포크가 `origin` 이 되고
+  upstream 리모트가 없다. `sync-upstream`·`windows/README.md` 는 기본 설치에 없는 `pwsh`(PowerShell 7)를 불렀다.
+  **왜 못 걸렀나:** skill 은 작성한 PC 에서 한 번 돌려 보고 커밋했을 뿐, 다른 체크아웃 위치·새 clone·기본
+  Windows 도구에서 검증하는 단계가 없었다. → 경로는 저장소 루트 기준 상대경로, 각 skill 1단계에서 리모트 URL 을
+  확인하고 새 clone 이면 재설정 명령을 안내, PowerShell 스크립트는 `powershell -NoProfile -ExecutionPolicy
+  Bypass -File` 로 실행. 회귀 가드: `SkillPortabilityTests` 가 `.claude/skills/**/SKILL.md` 의 드라이브 문자
+  절대경로를 막는다. (발견: 2026-12-02, v2.5.7-win.3 배포 후.)
 
 ## 자격증명·Keychain
 
