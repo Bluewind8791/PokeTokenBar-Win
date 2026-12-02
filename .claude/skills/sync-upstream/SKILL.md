@@ -107,13 +107,17 @@ dotnet test windows/tests/PokeTokenBar.App.Tests
 ```
 
 All tests must pass, the parity tests included (`LocalizationParityTests`, `SaveFieldParityTests`,
-the pricing table test). Then rebuild the exe:
+the pricing table test). Then build the exe into the session scratchpad directory (`$S`):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File windows/scripts/publish.ps1 -Version <upstream version tag>
+dotnet publish windows\src\PokeTokenBar.App -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$S\build"
 ```
 
-The exe lands in `windows/artifacts/publish`. When a change is visible, render the screen with the
+Do not use `windows/scripts/publish.ps1`: it deletes `windows/artifacts`, which fails while the app runs from
+there. This build only checks the port; the `release-windows` skill builds and installs a release.
+
+The exe lands in `$S\build`. When a change is visible, render the screen with the
 offscreen render harness (see `windows/README.md`, "Comparing with the macOS UI") and look at it.
 
 ## 7. Commit

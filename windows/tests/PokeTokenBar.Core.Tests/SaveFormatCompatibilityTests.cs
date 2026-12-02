@@ -137,7 +137,7 @@ public class SaveFormatCompatibilityTests
       "exportedAt" : "2026-11-04T09:30:00Z",
       "format" : "poketokenbar.save",
       "schema" : 2,
-      "sourceDevice" : "Bluewind's MacBook Pro",
+      "sourceDevice" : "Example MacBook Pro",
       "state" : {
         "active" : {
           "baseID" : 25,
@@ -231,7 +231,7 @@ public class SaveFormatCompatibilityTests
         var envelope = SaveTransfer.Decode(Encoding.UTF8.GetBytes(SwiftExport));
         Assert.Equal("poketokenbar.save", envelope.Format);
         Assert.Equal(2, envelope.Schema);
-        Assert.Equal("Bluewind's MacBook Pro", envelope.SourceDevice);
+        Assert.Equal("Example MacBook Pro", envelope.SourceDevice);
         Assert.Equal(new DateTimeOffset(2026, 11, 4, 9, 30, 0, TimeSpan.Zero), envelope.ExportedAt);
         var s = envelope.State;
         Assert.Equal(25, s.Active!.DittoDisguise);
