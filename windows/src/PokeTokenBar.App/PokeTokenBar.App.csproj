@@ -18,7 +18,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- Released on the fork as v<macOS version>-win.<n>; publish passes -Version with the release's value.
          UpdateChecker compares the -win.<n> part too, so keep it in the version. -->
-    <Version>2.5.7-win.2</Version>
+    <Version>2.5.7-win.3</Version>
     <Product>PokeTokenBar</Product>
   </PropertyGroup>
 
